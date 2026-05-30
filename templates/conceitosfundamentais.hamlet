@@ -1,0 +1,105 @@
+<div .container.page-conceitos-fundamentais>
+    <div .row>
+        <div .col-md-12>
+            <h1 .page-title>Conceitos Fundamentais de Monad Transformers
+            <p .page-subtitle>MaybeT e ReaderT
+    <div .row>
+        <div .col-md-12>
+            <!-- Seção MaybeT -->
+            <div .content-section>
+                <h2 .section-title>O Monad Transformer MaybeT
+                <hr .section-divider>
+                <div .section-content>
+                    <h3 .subsection-title>O que é o MaybeT?
+                    <p>
+                        O <code>MaybeT</code> é um Monad Transformer que adiciona a capacidade de falha (representada por Maybe) a qualquer outra monad. Ele permite que trabalhamos com operações que podem falhar dentro de um contexto monádico (como IO) sem aninhamento excessivo.
+                    <h3 .subsection-title>Assinaturas de Funções Comuns
+                    <p>
+                        O tipo <code>MaybeT m a</code> é essencialmente <code>m (Maybe a)</code> mas com instâncias de Monad que facilitam a composição:
+                    <ul .function-signatures>
+                        <li><code>return :: a -> MaybeT m a</code> - Retornar um valor
+                        <li><code>(>>=) :: MaybeT m a -> (a -> MaybeT m b) -> MaybeT m b</code> - Encadear operações
+                        <li><code>lift :: m a -> MaybeT m a</code> - Elevar uma operação da monad base para o transformer
+                        <li><code>maybeT :: m (Maybe a) -> MaybeT m a</code> - Construir MaybeT a partir de m (Maybe a)
+                <!-- Exemplo Prático MaybeT -->
+                <div .examples-section>
+                    <h3 .examples-title>Exemplo Prático
+                    <div .example-box>
+                        <div .example-header>
+                            <h4>Validação de Usuário
+                        <div .example-content>
+                            <p><strong>Forma tradicional (aninhada):</strong>
+                            <pre><code>validarUsuario :: Int -> IO (Maybe String)
+validarUsuario userId = do
+  usuarioMaybe <- buscarNoBanco userId
+  case usuarioMaybe of
+    Just usuario ->
+      if ativo usuario
+        then return (Just (nome usuario))
+        else return Nothing
+    Nothing -> return Nothing</code></pre>
+                            <p><strong>Com MaybeT (linear):</strong>
+                            <pre><code>validarUsuarioT :: Int -> MaybeT IO String
+validarUsuarioT userId = do
+  usuario <- lift (buscarNoBanco userId)
+  guard (ativo usuario)
+  return (nome usuario)</code></pre>
+            <!-- Seção ReaderT -->
+            <div .content-section>
+                <h2 .section-title>O Monad Transformer ReaderT
+                <hr .section-divider>
+                <div .section-content>
+                    <h3 .subsection-title>O que é o ReaderT?
+                    <p>
+                        O <code>ReaderT</code> é um Monad Transformer que fornece um ambiente de leitura compartilhado. Ele permite que você passe uma configuração ou contexto global através de uma cadeia de computações sem precisar passá-la explicitamente como parâmetro em cada função.
+                    <h3 .subsection-title>Gerenciamento de Ambiente Global
+                    <p>
+                        ReaderT resolve o problema de "parameter drilling" - quando você precisa passar a mesma configuração através de múltiplas camadas de funções. Com ReaderT, o ambiente está implicitamente disponível em qualquer lugar dentro do contexto monádico.
+                    <h3 .subsection-title>Estrutura do ReaderT
+                    <p>
+                        O tipo <code>ReaderT r m a</code> representa uma computação que:
+                    <ul .feature-list>
+                        <li>Pode ler um valor de tipo <code>r</code> (o ambiente/leitura)
+                        <li>Opera na monad <code>m</code>
+                        <li>Retorna um valor de tipo <code>a</code>
+                    <h3 .subsection-title>Funções Principais
+                    <ul .function-signatures>
+                        <li><code>ask :: ReaderT r m r</code> - Obtém o ambiente atual
+                        <li><code>asks :: (r -> a) -> ReaderT r m a</code> - Aplica uma função ao ambiente
+                        <li><code>local :: (r -> r) -> ReaderT r m a -> ReaderT r m a</code> - Modifica o ambiente localmente
+                        <li><code>runReaderT :: ReaderT r m a -> r -> m a</code> - Executa a computação com um ambiente
+                <!-- Exemplo Prático ReaderT -->
+                <div .examples-section>
+                    <h3 .examples-title>Exemplo Prático
+                    <div .example-box>
+                        <div .example-header>
+                            <h4>Configuração de Aplicação
+                        <div .example-content>
+                            <p><strong>Configuração da aplicação:</strong>
+                            <pre><code>data AppConfig = AppConfig
+  { dbHost :: String
+  , apiKey :: String
+  , timeout :: Int
+  }</code></pre>
+                            <p><strong>Funções que usam a configuração explicitamente (ruim):</strong>
+                            <pre><code>processarDadosExplicito :: AppConfig -> IO ()
+processarDadosExplicito config = do
+  conectarBanco (dbHost config)
+  fazerRequest (apiKey config)
+  esperar (timeout config)</code></pre>
+                            <p><strong>Com ReaderT (limpo):</strong>
+                            <pre><code>processarDadosLimpo :: ReaderT AppConfig IO ()
+processarDadosLimpo = do
+  config <- ask
+  liftIO $ conectarBanco (dbHost config)
+  liftIO $ fazerRequest (apiKey config)
+  liftIO $ esperar (timeout config)
+
+main :: IO ()
+main = do
+  let config = AppConfig "localhost:5432" "abc123" 30
+  runReaderT processarDadosLimpo config</code></pre>
+            <!-- Navegação -->
+            <div .navigation-section>
+                <a href="@{ConceitosAvancadosR}" .btn.btn-primary.btn-lg>
+                    Próximo: Conceitos Avançados →

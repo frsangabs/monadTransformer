@@ -1,0 +1,166 @@
+<div .container.page-conceitos-avancados>
+    <div .row>
+        <div .col-md-12>
+            <h1 .page-title>Conceitos Avançados de Monad Transformers
+            <p .page-subtitle>StateT, Composição e Integração com Banco de Dados
+    <div .row>
+        <div .col-md-12>
+            <!-- Seção StateT -->
+            <div .content-section>
+                <h2 .section-title>O Monad Transformer StateT
+                <hr .section-divider>
+                <div .section-content>
+                    <h3 .subsection-title>O que é o StateT?
+                    <p>
+                        O <code>StateT</code> é um Monad Transformer que adiciona mutabilidade controlada ao seu código Haskell. Ele permite que você mantenha e atualize um estado através de uma cadeia de computações, mantendo a transparência referencial e a pureza funcional.
+                    <h3 .subsection-title>Mutabilidade Controlada
+                    <p>
+                        Ao contrário de variáveis mutáveis em linguagens imperativas, o StateT fornece mutabilidade de forma funcional. Cada operação que modifica o estado na verdade retorna uma nova versão do estado junto com o resultado, garantindo que não haja efeitos colaterais inesperados.
+                    <h3 .subsection-title>Estrutura do StateT
+                    <p>
+                        O tipo <code>StateT s m a</code> representa uma computação que:
+                    <ul .feature-list>
+                        <li>Manipula um estado de tipo <code>s</code>
+                        <li>Opera na monad <code>m</code>
+                        <li>Retorna um valor de tipo <code>a</code>
+                        <li>Retorna o estado atualizado
+                    <h3 .subsection-title>Funções Principais
+                    <ul .function-signatures>
+                        <li><code>get :: StateT s m s</code> - Obtém o estado atual
+                        <li><code>put :: s -> StateT s m ()</code> - Substitui o estado
+                        <li><code>modify :: (s -> s) -> StateT s m ()</code> - Modifica o estado com uma função
+                        <li><code>gets :: (s -> a) -> StateT s m a</code> - Aplica uma função ao estado
+                        <li><code>runStateT :: StateT s m a -> s -> m (a, s)</code> - Executa com estado inicial
+                <!-- Exemplo Prático StateT -->
+                <div .examples-section>
+                    <h3 .examples-title>Exemplo Prático
+                    <div .example-box>
+                        <div .example-header>
+                            <h4>Gerenciamento de Contador
+                        <div .example-content>
+                            <p><strong>Estado da aplicação:</strong>
+                            <pre><code>data AppState = AppState
+  { contador :: Int
+  , logMensagens :: [String]
+  } deriving Show</code></pre>
+                            <p><strong>Operações de estado:</strong>
+                            <pre><code>incrementar :: StateT AppState IO ()
+incrementar = do
+  modify $ \s -> s { contador = contador s + 1 }
+  estado <- get
+  liftIO $ putStrLn ("Contador: " ++ show (contador estado))
+
+registrarLog :: String -> StateT AppState IO ()
+registrarLog msg = do
+  modify $ \s -> s { logMensagens = msg : logMensagens s }
+
+processarComEstado :: StateT AppState IO Int
+processarComEstado = do
+  registrarLog "Iniciando processamento"
+  incrementar
+  incrementar
+  registrarLog "Processamento concluído"
+  gets contador</code></pre>
+            <!-- Seção Composição -->
+            <div .content-section>
+                <h2 .section-title>Composição e Elevating (lift)
+                <hr .section-divider>
+                <div .section-content>
+                    <h3 .subsection-title>Empilhando Múltiplos Transformers
+                    <p>
+                        Monad Transformers podem ser empilhados para combinar múltiplos efeitos. Por exemplo, você pode querer uma aplicação que precise de configuração (ReaderT), estado (StateT), e operações de IO simultaneamente.
+                    <h3 .subsection-title>Exemplo de Pilha de Transformers
+                    <p>
+                        Uma pilha comum em aplicações web seria:
+                    <pre><code>type AppMonad = ReaderT Config (StateT AppState IO)</code></pre>
+                    <p>
+                        Isso cria uma pilha onde:
+                    <ul .feature-list>
+                        <li>A camada mais interna é <code>IO</code>
+                        <li>A próxima camada é <code>StateT AppState</code> para gerenciar estado
+                        <li>A camada mais externa é <code>ReaderT Config</code> para configuração
+                    <h3 .subsection-title>A Função lift
+                    <p>
+                        A função <code>lift</code> é fundamental ao trabalhar com transformers. Ela permite "elevar" uma ação de uma camada mais interna para uma camada mais externa na pilha de transformers.
+                    <h3 .subsection-title>Como Funciona o lift
+                    <p>
+                        Cada transformer na pilha fornece sua própria versão de <code>lift</code>:
+                    <ul .function-signatures>
+                        <li><code>lift :: IO a -> StateT s IO a</code> - eleva IO para StateT
+                        <li><code>lift :: StateT s IO a -> ReaderT r (StateT s IO) a</code> - eleva StateT para ReaderT
+                <!-- Exemplo Prático Composição -->
+                <div .examples-section>
+                    <h3 .examples-title>Exemplo Prático
+                    <div .example-box>
+                        <div .example-header>
+                            <h4>Pilha Simples de Transformers
+                        <div .example-content>
+                            <p><strong>Tipos para configuração e estado:</strong>
+                            <pre><code>data Config = Config 
+  { apiKey :: String
+  , maxRetries :: Int
+  }
+
+data AppState = AppState
+  { tentativas :: Int
+  , sucesso :: Bool
+  }
+
+type AppMonad = ReaderT Config (StateT AppState IO)
+
+chamarAPI :: String -> IO String
+chamarAPI key = return ("dados para " ++ key)
+
+registrarTentativa :: StateT AppState IO ()
+registrarTentativa = modify $ \s -> s { tentativas = tentativas s + 1 }
+
+processarRequisicao :: AppMonad ()
+processarRequisicao = do
+  config <- ask
+  lift registrarTentativa
+  resultado <- lift $ lift $ chamarAPI (apiKey config)
+  lift $ modify $ \s -> s { sucesso = True }
+  liftIO $ putStrLn resultado</code></pre>
+            <!-- Seção Banco -->
+            <div .content-section>
+                <h2 .section-title>Integração com Banco de Dados
+                <hr .section-divider>
+                <div .section-content>
+                    <h3 .subsection-title>Monad Transformers com Persistência
+                    <p>
+                        A integração de Monad Transformers com banco de dados permite criar aplicações robustas que combinam efeitos de persistência, validação, configuração e estado de forma elegante.
+                    <h3 .subsection-title>Vantagens da Integração
+                    <p>
+                        <ul .feature-list>
+                            <li>Combinação de operações de IO com validação
+                            <li>Gerenciamento de transações com estado
+                            <li>Configuração de banco de dados compartilhada
+                            <li>Tratamento de erros estruturado
+                <!-- Exemplo Prático Banco -->
+                <div .examples-section>
+                    <h3 .examples-title>Exemplo Prático
+                    <div .example-box>
+                        <div .example-header>
+                            <h4>Operações Básicas de Banco
+                        <div .example-content>
+                            <p><strong>Operação simples de banco com MaybeT:</strong>
+                            <pre><code>buscarUsuarioSeguro :: Int -> MaybeT IO User
+buscarUsuarioSeguro userId = do
+  resultadoMaybe <- lift $ queryDB userId
+  case resultadoMaybe of
+    Nothing -> throwError "Usuário não encontrado"
+    Just user -> return user
+
+inserirUsuarioSeguro :: User -> MaybeT IO Int
+inserirUsuarioSeguro user = do
+  guard $ not $ null $ nome user
+  guard $ emailValido (email user)
+  
+  resultadoMaybe <- lift $ insertDB user
+  case resultadoMaybe of
+    Nothing -> throwError "Falha ao inserir usuário"
+    Just userId -> return userId</code></pre>
+            <!-- Navegação -->
+            <div .navigation-section>
+                <a href="@{ConceitosFundamentaisR}" .btn.btn-secondary.btn-lg>
+                    ← Anterior: Conceitos Fundamentais

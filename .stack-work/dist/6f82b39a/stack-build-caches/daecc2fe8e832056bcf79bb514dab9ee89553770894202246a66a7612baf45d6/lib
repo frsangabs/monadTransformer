@@ -1,0 +1,56 @@
+? C:\Users\Santos\AppData\Local\Programs\stack\x86_64-windows\ghc-9.2.8\lib\x86_64-windows-ghc-9.2.8\rts-1.0.2\include\ghcversion.h
+: hash: f6c07f732dccc8af2172de0e281a32368312f72a92fc29aece1d635417c6c496
+D:\haskell\Projeto-canara\.stack-work\dist\6f82b39a\build\autogen\Paths_Projeto_canara.hs:
+  hash: 3a75e65e2579b418668322185d081e5e95b297ad3c826e77c7b1a1f038fdcfcd
+D:\haskell\Projeto-canara\.stack-work\dist\6f82b39a\build\autogen\cabal_macros.h:
+  hash: 760e7b4ee83b03cd1cb45e5d3469e0b2b81d4c8c4f11d217f12955cca7765c41
+D:\haskell\Projeto-canara\Projeto-canara.cabal:
+  hash: be2599a749cec5cb29953fa1eedfb784032fc278e1284476df019b9a7810ef92
+D:\haskell\Projeto-canara\config\favicon.ico:
+  hash: 26f64af57709ca371fe68e50a5d915661e4aa017748983906d57d00f7fc3f748
+D:\haskell\Projeto-canara\config\models.persistentmodels:
+  hash: 5314d302d00b1ace82ca74e2cbf152ec1614cb61612a3e84f2b4d7f14286b454
+D:\haskell\Projeto-canara\config\robots.txt:
+  hash: 7e28fc38624619b8f8046d91f5085e8565055d0feb27af2ebb8df20b9f6f5060
+D:\haskell\Projeto-canara\config\routes.yesodroutes:
+  hash: 0d738a8bf84b3fae37a0a46273b15bc38dd218f106c74a30f311cca6106b51c6
+D:\haskell\Projeto-canara\config\settings.yml:
+  hash: d2593f1760d18aa0a6ff3b8df20f1099a78ccccbb7208a7ff09f4775aeb24cee
+D:\haskell\Projeto-canara\package.yaml:
+  hash: 35fb217de7758f80e8f1afa95049ab287a55a4ebd1641cfabf077b4f7ac20257
+D:\haskell\Projeto-canara\src\Application.hs:
+  hash: 6957068a00ca6357365462f6bf20521bc6b6b2c7268a7bccc57282dd3a28b366
+D:\haskell\Projeto-canara\src\Foundation.hs:
+  hash: d0ae64c9f15d734c8146bb0def85dd404c94945ab106f60d1674e1382d9f32f5
+D:\haskell\Projeto-canara\src\Handler\Common.hs:
+  hash: 95a811532352cbad27bcb239d6b729fed51f85c1632e0458a82da68732c8ef47
+D:\haskell\Projeto-canara\src\Handler\ConceitosAvancados.hs:
+  hash: 7ffb1dbbc1040ccf983d8890c391d6fbc241dcaedcb18c1a63554b5ac88c2d52
+D:\haskell\Projeto-canara\src\Handler\ConceitosFundamentais.hs:
+  hash: efdec73998bf46fbce4003e09275d3bcbcb6c69bf91f8e0631c9c257c43c44f3
+D:\haskell\Projeto-canara\src\Handler\Home.hs:
+  hash: 25e1309e6a2e4e0271e6d3029677ad4bb58a692cda852e5442fe442836d33e78
+D:\haskell\Projeto-canara\src\Handler\Introducao.hs:
+  hash: 6e995b3003362cd93e0500002113e34fd07ff14748d886b5f1d4255445c2caaa
+D:\haskell\Projeto-canara\src\Import.hs:
+  hash: cbb5e147e8b0d300e678aeed69fd48c040286f33c1bf98267eef11171943de55
+D:\haskell\Projeto-canara\src\Import\NoFoundation.hs:
+  hash: 0ea0cd195d52cc53173482ef8bc283aacafe06895e4b4a87b8c58e7d52308663
+D:\haskell\Projeto-canara\src\Model.hs:
+  hash: c5688c3ea8bde737e1b78cc307a76bad5b46bdaea38ee946bdcf017440b619ad
+D:\haskell\Projeto-canara\src\Settings.hs:
+  hash: 4269ac255bcdc3b05e8d19b7d7ccaea16c62c61374032928530e0eceb0b1dc8d
+D:\haskell\Projeto-canara\src\Settings\StaticFiles.hs:
+  hash: 3b48286e1bb227d645c8973cdf70f08d5c129dad6e077bf28b928bc8d43bbc67
+D:\haskell\Projeto-canara\templates\conceitosavancados.hamlet:
+  hash: 7b6280356fdb5653d0ed4add9722c520f25107a4a2d907b5b070539674a3d5d0
+D:\haskell\Projeto-canara\templates\conceitosfundamentais.hamlet:
+  hash: 1c6f4d22ea6fd716c2182122cf00a90373f664390196b6157a5a90c8c28cc8a7
+D:\haskell\Projeto-canara\templates\default-layout-wrapper.hamlet:
+  hash: 98e8007a4bb1dd8e6102e507bb43eba2de863a73b1a6ab54de089ff1b1b16664
+D:\haskell\Projeto-canara\templates\default-layout.hamlet:
+  hash: de75856b260d6044c10844542307753d5473f1faf1280f3404de25f72e019f41
+D:\haskell\Projeto-canara\templates\default-layout.lucius:
+  hash: 4186a4375fc5e2bcb95b60ca73c2fcc1cdd541f6c5a2777239d310e43fee2095
+D:\haskell\Projeto-canara\templates\introducao.hamlet:
+  hash: 1e36cd8bdfd20bf1744c9326543e78b0769fb0da9b698d5b42456fec46d9f89d

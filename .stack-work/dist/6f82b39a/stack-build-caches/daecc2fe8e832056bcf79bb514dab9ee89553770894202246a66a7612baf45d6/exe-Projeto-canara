@@ -1,0 +1,14 @@
+? C:\Users\Santos\AppData\Local\Programs\stack\x86_64-windows\ghc-9.2.8\lib\x86_64-windows-ghc-9.2.8\rts-1.0.2\include\ghcversion.h
+: hash: f6c07f732dccc8af2172de0e281a32368312f72a92fc29aece1d635417c6c496
+D:\haskell\Projeto-canara\.stack-work\dist\6f82b39a\build\Projeto-canara\autogen\Paths_Projeto_canara.hs:
+  hash: 5e69760a34790fb9ee3f3e345f21b741b05fefdd7b5a50a16ef0ffa6dcc9344b
+D:\haskell\Projeto-canara\.stack-work\dist\6f82b39a\build\Projeto-canara\autogen\cabal_macros.h:
+  hash: 90146a31ec013513543874b4f4e96d5f4f926ef3144c89b651dbcda034aabae9
+D:\haskell\Projeto-canara\Projeto-canara.cabal:
+  hash: be2599a749cec5cb29953fa1eedfb784032fc278e1284476df019b9a7810ef92
+D:\haskell\Projeto-canara\app\DevelMain.hs:
+  hash: e82dca57f67d579282bd2035ba898cbae63964ca271f6b6b9cfc5b183a199338
+D:\haskell\Projeto-canara\app\main.hs:
+  hash: 7a0db907dc5c7ee07e55335d9abf35ee4d4031987933b33c1a9eb71ae6e7220b
+D:\haskell\Projeto-canara\package.yaml:
+  hash: 35fb217de7758f80e8f1afa95049ab287a55a4ebd1641cfabf077b4f7ac20257

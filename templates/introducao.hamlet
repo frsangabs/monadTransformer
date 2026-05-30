@@ -1,0 +1,53 @@
+<div .container.page-introducao>
+    <div .row>
+        <div .col-md-12>
+            <h1>Introdução aos Monad Transformers
+            <hr>
+            <h2>O que são Monad Transformers?
+            <p>
+                Monad Transformers são uma técnica em Haskell que permite combinar diferentes efeitos monádicos de uma forma elegante e composível. Eles resolvem o problema de aninhar monads manualmente, como quando precisamos trabalhar com <code>IO (Maybe a)</code> ou <code>IO (Either String a)</code>.
+            
+            <h2>O Problema que Resolvem
+            <p>
+                Sem transformers, quando precisamos combinar múltiplos monads, o código se torna muito aninhado e difícil de gerenciar. Por exemplo, se precisamos de uma função que realiza operações de IO e pode falhar (Maybe), acabaríamos com tipos como:
+            <pre><code>operacaoComplexa :: IO (Maybe Int)</code></pre>
+            <p>
+                Isso torna difícil encadear operações e trabalhar com os resultados, pois cada passo precisaria desempacotar e reempacotar as monads.
+
+            <h2>Motivação de Uso
+            <p>
+                Monad Transformers permitem:
+                <ul>
+                    <li>Combinar diferentes efeitos (IO, Maybe, Either, State, etc.) de forma limpa
+                    <li>Evitar aninhamento excessivo de monads
+                    <li>Mantém o código mais legível e manutenível
+                    <li>Permite reutilização de código monádico através da composição
+            
+            <h2>Exemplo Prático
+            <p>
+                <strong>Problema:</strong> Sem transformers, o código fica muito aninhado:
+            <pre><code>processarDados :: IO (Maybe User)
+processarDados = do
+  usuarioMaybe <- buscarUsuario userId
+  case usuarioMaybe of
+    Just usuario -> do
+      configuracaoMaybe <- buscarConfiguracao (userId usuario)
+      case configuracaoMaybe of
+        Just configuracao -> do
+          resultadoMaybe <- processarCombinacao usuario configuracao
+          case resultadoMaybe of
+            Just resultado -> return (Just resultado)
+            Nothing -> return Nothing
+        Nothing -> return Nothing
+    Nothing -> return Nothing</code></pre>
+            <p>
+                <strong>Solução:</strong> Com Monad Transformers, o código fica linear:
+            <pre><code>processarDados :: MaybeT IO User
+processarDados = do
+  usuario <- lift (buscarUsuario userId)
+  configuracao <- lift (buscarConfiguracao (userId usuario))
+  resultado <- lift (processarCombinacao usuario configuracao)
+  return resultado</code></pre>
+            
+            <div .alert.alert-info>
+                <strong>Próximo:</strong> <a href="@{ConceitosFundamentaisR}">Aprenda sobre o Monad Transformer MaybeT</a>
