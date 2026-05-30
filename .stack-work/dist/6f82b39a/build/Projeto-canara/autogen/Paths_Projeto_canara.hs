@@ -42,12 +42,12 @@ getBinDir, getLibDir, getDynLibDir, getDataDir, getLibexecDir, getSysconfDir :: 
 
 
 bindir, libdir, dynlibdir, datadir, libexecdir, sysconfdir :: FilePath
-bindir     = "D:\\haskell\\Projeto-canara\\.stack-work\\install\\38cb876a\\bin"
-libdir     = "D:\\haskell\\Projeto-canara\\.stack-work\\install\\38cb876a\\lib\\x86_64-windows-ghc-9.2.8\\Projeto-canara-0.0.0-2hkvOQcX6VHIWlpQYOpDSW-Projeto-canara"
-dynlibdir  = "D:\\haskell\\Projeto-canara\\.stack-work\\install\\38cb876a\\lib\\x86_64-windows-ghc-9.2.8"
-datadir    = "D:\\haskell\\Projeto-canara\\.stack-work\\install\\38cb876a\\share\\x86_64-windows-ghc-9.2.8\\Projeto-canara-0.0.0"
-libexecdir = "D:\\haskell\\Projeto-canara\\.stack-work\\install\\38cb876a\\libexec\\x86_64-windows-ghc-9.2.8\\Projeto-canara-0.0.0"
-sysconfdir = "D:\\haskell\\Projeto-canara\\.stack-work\\install\\38cb876a\\etc"
+bindir     = "C:\\Users\\Santos\\.codex\\worktrees\\36ff\\Projeto-canara\\.stack-work\\install\\38cb876a\\bin"
+libdir     = "C:\\Users\\Santos\\.codex\\worktrees\\36ff\\Projeto-canara\\.stack-work\\install\\38cb876a\\lib\\x86_64-windows-ghc-9.2.8\\Projeto-canara-0.0.0-2hkvOQcX6VHIWlpQYOpDSW-Projeto-canara"
+dynlibdir  = "C:\\Users\\Santos\\.codex\\worktrees\\36ff\\Projeto-canara\\.stack-work\\install\\38cb876a\\lib\\x86_64-windows-ghc-9.2.8"
+datadir    = "C:\\Users\\Santos\\.codex\\worktrees\\36ff\\Projeto-canara\\.stack-work\\install\\38cb876a\\share\\x86_64-windows-ghc-9.2.8\\Projeto-canara-0.0.0"
+libexecdir = "C:\\Users\\Santos\\.codex\\worktrees\\36ff\\Projeto-canara\\.stack-work\\install\\38cb876a\\libexec\\x86_64-windows-ghc-9.2.8\\Projeto-canara-0.0.0"
+sysconfdir = "C:\\Users\\Santos\\.codex\\worktrees\\36ff\\Projeto-canara\\.stack-work\\install\\38cb876a\\etc"
 
 getBinDir     = catchIO (getEnv "Projeto_canara_bindir")     (\_ -> return bindir)
 getLibDir     = catchIO (getEnv "Projeto_canara_libdir")     (\_ -> return libdir)

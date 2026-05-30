@@ -1,0 +1,32 @@
+<section .page-header>
+    <h1>ReaderT
+    <p .lead>Use para ler um ambiente compartilhado sem passar o mesmo parâmetro por todas as funções.
+
+<section .content-section>
+    <h2>Forma do tipo
+    <pre><code>newtype ReaderT r m a = ReaderT { runReaderT :: r -> m a }</code></pre>
+    <p>
+        O tipo <code>r</code> é o ambiente. Ele pode ser uma configuração, conexão, logger ou qualquer dado comum.
+
+<section .content-section>
+    <h2>No Yesod
+    <p>
+        Yesod usa essa ideia no próprio <code>Handler</code>. A função <code>getYesod</code> lê a fundação <code>App</code>, que contém configurações e o pool do banco.
+    <pre><code>runDB :: SqlPersistT Handler a -> Handler a
+runDB action = do
+  master <- getYesod
+  runSqlPool action (appConnPool master)</code></pre>
+
+<section .content-section>
+    <h2>Exemplo isolado
+    <pre><code>data Config = Config { limite :: Int }
+
+validar :: ReaderT Config Maybe Int
+validar = do
+  config <- ask
+  guard (limite config > 0)
+  pure (limite config)</code></pre>
+
+<div .navigation-section>
+    <a .btn.btn-default href="@{MaybeTR}">Anterior
+    <a .btn.btn-primary href="@{StateTR}">Próxima: StateT

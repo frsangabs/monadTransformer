@@ -1,13 +1,12 @@
-
-<!-- Static navbar -->
 <nav .navbar.navbar-default.navbar-static-top>
     <div .container>
         <div .navbar-header>
-            <button type="button" .navbar-toggle.collapsed data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                <span class="sr-only">Toggle navigation
+            <button type="button" .navbar-toggle.collapsed data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Alternar navegação
                 <span class="icon-bar">
                 <span class="icon-bar">
                 <span class="icon-bar">
+            <a .navbar-brand href="@{HomeR}">Monad Transformers
 
         <div #navbar .collapse.navbar-collapse>
             <ul .nav.navbar-nav>
@@ -20,30 +19,19 @@
                     <li :Just route == mcurrentRoute:.active>
                         <a href="@{route}">#{label}
 
-<!-- Page Contents -->
+<main .container.page>
+    $maybe msg <- mmsg
+        <div .alert.alert-info #message>#{msg}
 
-<div .container>
     $if not $ Just HomeR == mcurrentRoute
         <ul .breadcrumb>
             $forall bc <- parents
                 <li>
                     <a href="@{fst bc}">#{snd bc}
-
             <li .active>#{title}
 
-    $maybe msg <- mmsg
-      <div .alert.alert-info #message>#{msg}
-
-
-$if (Just HomeR == mcurrentRoute)
     ^{widget}
-$else
-    <div .container>
-        <div .row>
-            <div .col-md-12>
-                ^{widget}
 
-<!-- Footer -->
 <footer .footer>
     <div .container>
-
+        <p>Projeto Haskell com Yesod, Persistent e SQLite.

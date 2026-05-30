@@ -6,13 +6,12 @@ User
     password Text Maybe
     UniqueUser ident
     deriving Typeable
-Email
-    email Text
-    userId UserId Maybe
-    verkey Text Maybe
-    UniqueEmail email
-Comment json -- Adding "json" causes ToJSON and FromJSON instances to be derived.
-    message Text
-    userId UserId Maybe
+
+TransformerExample
+    title Text
+    transformer Text
+    summary Text
+    code Text Maybe
+    createdAt UTCTime
     deriving Eq
     deriving Show

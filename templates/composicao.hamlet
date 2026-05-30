@@ -1,0 +1,28 @@
+<section .page-header>
+    <h1>Composição
+    <p .lead>Transformers ficam em pilhas. A ordem define quais efeitos estão disponíveis diretamente.
+
+<section .content-section>
+    <h2>Uma pilha comum
+    <pre><code>type AppFlow = ReaderT Config (StateT Aula Handler)</code></pre>
+    <p>
+        A camada externa lê configuração, a intermediária manipula estado, e a base continua sendo o <code>Handler</code> do Yesod.
+
+<section .content-section>
+    <h2>Lift
+    <p>
+        <code>lift</code> leva uma ação da camada de baixo para a camada atual.
+    <pre><code>fluxo :: AppFlow ()
+fluxo = do
+  config <- ask
+  lift $ modify (\aula -> aula { exemplos = exemplos aula + 1 })
+  lift $ lift $ setMessage ("Tema: " <> configTema config)</code></pre>
+
+<section .content-section>
+    <h2>Regra prática
+    <p>
+        Deixe a pilha pequena. Se a assinatura começar a ficar difícil de ler, crie funções auxiliares ou um tipo novo para representar a aplicação.
+
+<div .navigation-section>
+    <a .btn.btn-default href="@{StateTR}">Anterior
+    <a .btn.btn-primary href="@{BancoR}">Próxima: Banco

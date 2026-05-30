@@ -3,11 +3,11 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies #-}
-module Handler.Introducao where
+module Handler.StateT where
 
 import Import
 
-getIntroducaoR :: Handler Html
-getIntroducaoR = defaultLayout $ do
-    setTitle "Introdução aos Monad Transformers"
-    $(widgetFile "introducao")
+getStateTR :: Handler Html
+getStateTR = defaultLayout $ do
+    setTitle "StateT - Monad Transformers"
+    $(widgetFile "statet")

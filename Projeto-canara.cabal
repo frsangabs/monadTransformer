@@ -22,11 +22,13 @@ library
   exposed-modules:
       Application
       Foundation
+      Handler.Banco
       Handler.Common
-      Handler.ConceitosAvancados
-      Handler.ConceitosFundamentais
+      Handler.Composicao
       Handler.Home
-      Handler.Introducao
+      Handler.MaybeT
+      Handler.ReaderT
+      Handler.StateT
       Import
       Import.NoFoundation
       Model
@@ -64,6 +66,7 @@ library
     , template-haskell
     , text >=0.11 && <2.0
     , time
+    , transformers
     , unordered-containers
     , vector
     , wai
@@ -120,6 +123,7 @@ executable Projeto-canara
     , template-haskell
     , text >=0.11 && <2.0
     , time
+    , transformers
     , unordered-containers
     , vector
     , wai
@@ -140,10 +144,9 @@ test-suite Projeto-canara-test
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   other-modules:
-      Handler.CommentSpec
+      Handler.BancoSpec
       Handler.CommonSpec
       Handler.HomeSpec
-      Handler.ProfileSpec
       TestImport
       Paths_Projeto_canara
   hs-source-dirs:
@@ -180,6 +183,7 @@ test-suite Projeto-canara-test
     , template-haskell
     , text >=0.11 && <2.0
     , time
+    , transformers
     , unordered-containers
     , vector
     , wai

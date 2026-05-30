@@ -1,0 +1,78 @@
+<section .page-header>
+    <h1>Banco de exemplos
+    <p .lead>Esta tela usa Persistent com SQLite e valida o formulário com <code>MaybeT Handler</code>.
+
+<section .content-section>
+    <h2>Novo exemplo
+    <form method=post action="@{BancoR}" .example-form>
+        <input type=hidden name=action value=create>
+
+        <div .form-group>
+            <label for=title>Título
+            <input #title .form-control type=text name=title required>
+
+        <div .form-group>
+            <label for=transformer>Transformer
+            <select #transformer .form-control name=transformer required>
+                <option value="MaybeT">MaybeT
+                <option value="ReaderT">ReaderT
+                <option value="StateT">StateT
+                <option value="Composição">Composição
+
+        <div .form-group>
+            <label for=summary>Resumo
+            <textarea #summary .form-control name=summary rows=3 required>
+
+        <div .form-group>
+            <label for=code>Código
+            <textarea #code .form-control name=code rows=5>
+
+        <button .btn.btn-primary type=submit>Salvar exemplo
+
+<section .content-section>
+    <h2>Exemplos salvos
+    $if null examples
+        <p .empty-state>Nenhum exemplo salvo ainda.
+    $else
+        <div .saved-list>
+            $forall Entity exampleId example <- examples
+                <article .saved-example>
+                    <form method=post action="@{BancoR}" .saved-example-form>
+                        <input type=hidden name=action value=update>
+                        <input type=hidden name=exampleId value="#{exampleKeyValue exampleId}">
+
+                        <div .saved-example-header>
+                            <h3>Editar exemplo
+                            <span .tag>#{transformerExampleTransformer example}
+
+                        <div .form-group>
+                            <label>Título
+                            <input .form-control type=text name=title value="#{transformerExampleTitle example}" required>
+
+                        <div .form-group>
+                            <label>Transformer
+                            <select .form-control name=transformer required>
+                                <option value="MaybeT" :transformerExampleTransformer example == "MaybeT":selected>MaybeT
+                                <option value="ReaderT" :transformerExampleTransformer example == "ReaderT":selected>ReaderT
+                                <option value="StateT" :transformerExampleTransformer example == "StateT":selected>StateT
+                                <option value="Composição" :transformerExampleTransformer example == "Composição":selected>Composição
+
+                        <div .form-group>
+                            <label>Resumo
+                            <textarea .form-control name=summary rows=3 required>#{transformerExampleSummary example}
+
+                        <div .form-group>
+                            <label>Código
+                            <textarea .form-control name=code rows=5>
+                                $maybe code <- transformerExampleCode example
+                                    #{code}
+
+                        <button .btn.btn-primary type=submit>Atualizar
+
+                    <form method=post action="@{BancoR}" .delete-form>
+                        <input type=hidden name=action value=delete>
+                        <input type=hidden name=exampleId value="#{exampleKeyValue exampleId}">
+                        <button .btn.btn-danger type=submit>Excluir
+
+<div .navigation-section>
+    <a .btn.btn-default href="@{ComposicaoR}">Anterior

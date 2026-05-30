@@ -111,18 +111,33 @@ instance Yesod App where
         -- Define the menu items of the header.
         let menuItems =
                 [ NavbarLeft $ MenuItem
-                    { menuItemLabel = "Introdução"
-                    , menuItemRoute = IntroducaoR
+                    { menuItemLabel = "Início"
+                    , menuItemRoute = HomeR
                     , menuItemAccessCallback = True
                     }
                 , NavbarLeft $ MenuItem
-                    { menuItemLabel = "Conceitos Fundamentais"
-                    , menuItemRoute = ConceitosFundamentaisR
+                    { menuItemLabel = "MaybeT"
+                    , menuItemRoute = MaybeTR
                     , menuItemAccessCallback = True
                     }
                 , NavbarLeft $ MenuItem
-                    { menuItemLabel = "Conceitos Avançados"
-                    , menuItemRoute = ConceitosAvancadosR
+                    { menuItemLabel = "ReaderT"
+                    , menuItemRoute = ReaderTR
+                    , menuItemAccessCallback = True
+                    }
+                , NavbarLeft $ MenuItem
+                    { menuItemLabel = "StateT"
+                    , menuItemRoute = StateTR
+                    , menuItemAccessCallback = True
+                    }
+                , NavbarLeft $ MenuItem
+                    { menuItemLabel = "Composição"
+                    , menuItemRoute = ComposicaoR
+                    , menuItemAccessCallback = True
+                    }
+                , NavbarLeft $ MenuItem
+                    { menuItemLabel = "Banco"
+                    , menuItemRoute = BancoR
                     , menuItemAccessCallback = True
                     }
                 ]
@@ -161,9 +176,11 @@ instance Yesod App where
     isAuthorized FaviconR _ = return Authorized
     isAuthorized RobotsR _ = return Authorized
     isAuthorized (StaticR _) _ = return Authorized
-    isAuthorized IntroducaoR _ = return Authorized
-    isAuthorized ConceitosFundamentaisR _ = return Authorized
-    isAuthorized ConceitosAvancadosR _ = return Authorized
+    isAuthorized MaybeTR _ = return Authorized
+    isAuthorized ReaderTR _ = return Authorized
+    isAuthorized StateTR _ = return Authorized
+    isAuthorized ComposicaoR _ = return Authorized
+    isAuthorized BancoR _ = return Authorized
 
     -- This function creates static content files in the static folder
     -- and names them based on a hash of their content. This allows
@@ -211,9 +228,11 @@ instance YesodBreadcrumbs App where
         -> Handler (Text, Maybe (Route App))
     breadcrumb HomeR = return ("Home", Nothing)
     breadcrumb (AuthR _) = return ("Login", Just HomeR)
-    breadcrumb IntroducaoR = return ("Introdução", Nothing)
-    breadcrumb ConceitosFundamentaisR = return ("Conceitos Fundamentais", Nothing)
-    breadcrumb ConceitosAvancadosR = return ("Conceitos Avançados", Nothing)
+    breadcrumb MaybeTR = return ("MaybeT", Just HomeR)
+    breadcrumb ReaderTR = return ("ReaderT", Just HomeR)
+    breadcrumb StateTR = return ("StateT", Just HomeR)
+    breadcrumb ComposicaoR = return ("Composição", Just HomeR)
+    breadcrumb BancoR = return ("Banco", Just HomeR)
     breadcrumb  _ = return ("home", Nothing)
 
 -- How to run database actions.

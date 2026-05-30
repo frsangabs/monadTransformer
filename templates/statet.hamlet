@@ -1,0 +1,32 @@
+<section .page-header>
+    <h1>StateT
+    <p .lead>Use para carregar e atualizar estado de forma explícita, previsível e funcional.
+
+<section .content-section>
+    <h2>Forma do tipo
+    <pre><code>newtype StateT s m a = StateT { runStateT :: s -> m (a, s) }</code></pre>
+    <p>
+        Cada passo recebe um estado e devolve um resultado junto com o novo estado.
+
+<section .content-section>
+    <h2>Exemplo
+    <pre><code>data Aula = Aula
+  { exemplos :: Int
+  , topicos :: [Text]
+  }
+
+registrarExemplo :: Text -> StateT Aula Handler ()
+registrarExemplo nome = do
+  modify $ \aula -> aula
+    { exemplos = exemplos aula + 1
+    , topicos = nome : topicos aula
+    }</code></pre>
+
+<section .content-section>
+    <h2>Por que isso ajuda
+    <p>
+        O estado não fica escondido em uma variável global. O tipo da função mostra que existe estado sendo lido ou alterado.
+
+<div .navigation-section>
+    <a .btn.btn-default href="@{ReaderTR}">Anterior
+    <a .btn.btn-primary href="@{ComposicaoR}">Próxima: Composição

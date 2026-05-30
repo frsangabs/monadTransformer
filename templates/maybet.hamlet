@@ -1,0 +1,30 @@
+<section .page-header>
+    <h1>MaybeT
+    <p .lead>Use quando uma computação pode falhar sem precisar explicar o motivo.
+
+<section .content-section>
+    <h2>Forma do tipo
+    <p>
+        <code>MaybeT</code> remove o aninhamento de valores como <code>Handler (Maybe a)</code> ou <code>IO (Maybe a)</code>.
+    <pre><code>newtype MaybeT m a = MaybeT { runMaybeT :: m (Maybe a) }</code></pre>
+    <p>
+        O resultado continua sendo um <code>Maybe</code>, mas o código fica linear dentro do <code>do</code>.
+
+<section .content-section>
+    <h2>Exemplo
+    <pre><code>buscarPerfil :: UserId -> MaybeT Handler Perfil
+buscarPerfil userId = do
+  usuario <- MaybeT $ runDB $ get userId
+  guard (usuarioAtivo usuario)
+  MaybeT $ runDB $ getBy (UniquePerfil userId)</code></pre>
+    <p>
+        Se qualquer passo retornar <code>Nothing</code>, a computação inteira para com <code>Nothing</code>.
+
+<section .content-section>
+    <h2>Quando não usar
+    <p>
+        Se você precisa devolver uma mensagem de erro, prefira <code>ExceptT Text Handler a</code>. O <code>MaybeT</code> é melhor quando ausência já comunica tudo.
+
+<div .navigation-section>
+    <a .btn.btn-default href="@{HomeR}">Anterior
+    <a .btn.btn-primary href="@{ReaderTR}">Próxima: ReaderT

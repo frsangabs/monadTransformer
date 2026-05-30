@@ -40,9 +40,11 @@ import System.Log.FastLogger                (defaultBufSize, newStdoutLoggerSet,
 
 import Handler.Common
 import Handler.Home
-import Handler.Introducao
-import Handler.ConceitosFundamentais
-import Handler.ConceitosAvancados
+import Handler.MaybeT
+import Handler.ReaderT
+import Handler.StateT
+import Handler.Composicao
+import Handler.Banco
 
 mkYesodDispatch "App" resourcesApp
 

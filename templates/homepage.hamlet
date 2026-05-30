@@ -1,9 +1,31 @@
-<div .masthead>
-    <div .container>
-        <div .row>
-            <h1 .header>
-                Monad Transformers em Haskell
-            <h2>
-                Guia completo sobre conceitos fundamentais e avançados
-            <a href="@{IntroducaoR}" .btn.btn-info.btn-lg>
-                Começar a Aprender
+<section .hero>
+    <h1>Monad Transformers em Haskell
+    <p .lead>
+        Um guia curto sobre como empilhar efeitos como falha, ambiente, estado e banco de dados sem transformar o código em uma escada de <code>case</code>.
+
+<section .content-section>
+    <h2>Ideia central
+    <p>
+        Uma monad descreve um tipo de efeito. Um monad transformer permite adicionar esse efeito em cima de outra monad.
+    <pre><code>MaybeT Handler a
+ReaderT Config Handler a
+StateT Estado Handler a</code></pre>
+    <p>
+        Em uma aplicação Yesod, isso conversa diretamente com o tipo <code>Handler</code>: ele já carrega IO, acesso ao request, resposta HTTP e a fundação da aplicação.
+
+<section .content-section>
+    <h2>Roteiro das telas
+    <ul .route-list>
+        <li>
+            <a href="@{MaybeTR}">MaybeT</a> para computações que podem não produzir valor.
+        <li>
+            <a href="@{ReaderTR}">ReaderT</a> para ler configuração e contexto compartilhado.
+        <li>
+            <a href="@{StateTR}">StateT</a> para estado controlado em uma sequência de passos.
+        <li>
+            <a href="@{ComposicaoR}">Composição</a> para entender ordem da pilha e uso de <code>lift</code>.
+        <li>
+            <a href="@{BancoR}">Banco</a> para salvar exemplos em SQLite com Persistent.
+
+<div .navigation-section>
+    <a .btn.btn-primary.btn-lg href="@{MaybeTR}">Começar por MaybeT

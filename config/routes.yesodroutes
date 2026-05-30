@@ -7,8 +7,9 @@
 /favicon.ico FaviconR GET
 /robots.txt RobotsR GET
 
-/ HomeR GET POST
-
-/introducao IntroducaoR GET
-/conceitos-fundamentais ConceitosFundamentaisR GET
-/conceitos-avancados ConceitosAvancadosR GET
+/ HomeR GET
+/maybe-t MaybeTR GET
+/reader-t ReaderTR GET
+/state-t StateTR GET
+/composicao ComposicaoR GET
+/banco BancoR GET POST

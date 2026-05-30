@@ -39,6 +39,7 @@ dependencies:
 - containers
 - vector
 - time
+- transformers
 - case-insensitive
 - wai
 - foreign-store
